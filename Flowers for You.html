@@ -1,0 +1,382 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Flowers for You, My Love</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito:wght@400;600;700&family=Caveat:wght@500;700&display=swap">
+<style>
+/* Layout: one centered card — bouquet on top, handwritten note below, a question at the end. Deliberately single-theme (dusk garden). */
+:root {
+  --dusk: #e9e4f4;
+  --dusk-2: #d8d0ee;
+  --ink: #3a2f55;
+  --ink-soft: #6b5f8a;
+  --blush: #f29bb4;
+  --rose: #e2577f;
+  --leaf: #5e9b78;
+  --paper: #fffaf6;
+  --wrap: #b9c9ef;
+  --f-display: "Young Serif", Georgia, serif;
+  --f-body: "Nunito", system-ui, sans-serif;
+  --f-hand: "Caveat", "Segoe Script", cursive;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  background: radial-gradient(120% 80% at 50% 0%, #f6f1fb 0%, var(--dusk) 45%, var(--dusk-2) 100%) fixed, var(--dusk);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+  overflow-x: hidden;
+}
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+  z-index: 1;
+}
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+h1 {
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 7vw, 2.9rem);
+  line-height: 1.1;
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
+}
+.bouquet-wrap { width: 100%; max-width: 420px; position: relative; }
+#bouquet { width: 100%; height: auto; display: block; overflow: visible; }
+.hint {
+  font-size: 14px;
+  color: var(--ink-soft);
+  text-align: center;
+  margin: -6px 0 0;
+}
+.flower { cursor: pointer; transform-box: fill-box; transform-origin: center; transition: transform .35s cubic-bezier(.3,1.6,.5,1); outline: none; }
+.flower:hover, .flower:focus-visible { transform: scale(1.12) rotate(6deg); }
+.flower:focus-visible circle.core { stroke: var(--ink); stroke-width: 2; }
+.bloom { transform-box: fill-box; transform-origin: center; animation: bloom 1.2s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes bloom { from { transform: scale(.55) rotate(-25deg); } to { transform: scale(1) rotate(0); } }
+.sway { transform-origin: 210px 470px; animation: sway 6s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+
+.whisper {
+  min-height: 2.4em;
+  font-family: var(--f-hand);
+  font-size: 1.7rem;
+  line-height: 1.2;
+  color: var(--rose);
+  text-align: center;
+  transition: opacity .3s;
+}
+
+.note {
+  width: 100%;
+  background: var(--paper);
+  border-radius: 6px;
+  padding: 26px 26px 22px;
+  box-shadow: 0 1px 0 rgba(58,47,85,.06), 0 18px 40px -18px rgba(58,47,85,.35);
+  transform: rotate(-.6deg);
+  font-family: var(--f-hand);
+  font-size: 1.55rem;
+  line-height: 1.35;
+  color: var(--ink);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 calc(1.35em - 1px), rgba(107,95,138,.14) calc(1.35em - 1px) 1.35em);
+  background-position: 0 22px;
+}
+.note p { margin: 0 0 .5em; }
+.note .sign { text-align: right; margin: .4em 0 0; }
+
+.ask { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 10px; width: 100%; }
+.ask h2 { font-family: var(--f-display); font-weight: 400; font-size: 1.6rem; margin: 0; text-align: center; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; min-height: 64px; }
+button {
+  font-family: var(--f-body);
+  font-weight: 700;
+  font-size: 1rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: transform .25s ease, background .25s, font-size .3s, padding .3s;
+}
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+#yes { background: var(--rose); color: #fff; box-shadow: 0 8px 20px -8px var(--rose); }
+#yes:hover { transform: translateY(-2px); }
+#notyet { background: transparent; color: var(--ink-soft); border: 1.5px solid rgba(107,95,138,.4); }
+#notyet-msg { font-size: 14px; color: var(--ink-soft); min-height: 1.4em; text-align: center; margin: 0; }
+
+.forgiven { text-align: center; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.forgiven .big { font-family: var(--f-hand); font-size: 2.6rem; color: var(--rose); line-height: 1.1; }
+.forgiven p { margin: 0; color: var(--ink-soft); }
+
+#petals { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bloom, .sway { animation: none; }
+  .flower, button { transition: none; }
+}
+</style>
+
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<main>
+  <div class="eyebrow">For you, my Dear </div>
+  <h1>I'm sorry, my Love</h1>
+
+  <div class="bouquet-wrap">
+    <svg id="bouquet" viewBox="0 0 420 520" role="img" aria-label="A bouquet of pink and coral flowers wrapped in blue paper"></svg>
+  </div>
+  <p class="hint">Bby, flowers gular upor tap koro..</p>
+  <div class="whisper" id="whisper" aria-live="polite"></div>
+
+  <article class="note">
+    <p>Bby, I'm really sorry.</p>
+    <P>Ami tomar void onek miss kortesi. Kharap lagtese , tomake kosto diye felsi 😔😔</P>
+    <p>Bby tmi ki jano? after everything, you means a lot to me??? Ami hoito express kore bujhaite parbo na.</p>
+    <p>R mone kharap kore theko na please ? my one and only cutie pie? pleaseee? </p>
+    <P>Kono kisu niye overthinking to koro na bby. Amke tmr harsh mone hote pare, But I promise, Tmi tmr dream theke dure sore jaba na. I promise</P>
+    <p>Ei bissash ta rekho bby, r Forgive me please ? This time?</p>
+    <p class="sign">yours ♡</p>
+  </article>
+
+  <section class="ask" id="ask">
+    <h2><Figc></Figc>Forgive me, bby please?</h2>
+    <div class="buttons">
+      <button id="yes" type="button">Hu..</button>
+      <button id="notyet" type="button">Na</button>
+    </div>
+    <p id="notyet-msg" aria-live="polite"></p>
+  </section>
+
+  <section class="forgiven" id="forgiven" hidden>
+    <div class="big">Love you dear, Umaaaaah ♡</div>
+    <p>Cholo dekha kori? ei Saturday te?? Pleaseeeee???</p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("bouquet");
+  const el = (tag, attrs, parent) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+
+  const messages = [
+    "Tumi? A special gift in my life. Alhamdulillah.",
+    "Tumi? A person, who is very soft hearted and kindful. Mash Allah.",
+    "Tumi? A person, whom I can share my dreams with. Alhamdulillah.",
+    "And Tumi? Without that person, I Can't even imagine to stay alone.",
+    "Love youuuuu soooo muchhhhhhh dear 🫂",
+    "Never away from me, pleaseeeeee 😭😭😭",
+    "Only youuuuuuuu, my one and only cutie pie 🫂",
+    "Love you jaaaan 😪😪",
+,
+  ];
+
+  // Defs: soft gradients
+  const defs = el("defs", {}, svg);
+  const grad = (id, a, b) => {
+    const g = el("radialGradient", { id, cx: "50%", cy: "45%", r: "60%" }, defs);
+    el("stop", { offset: "0%", "stop-color": a }, g);
+    el("stop", { offset: "100%", "stop-color": b }, g);
+  };
+  grad("gPink", "#ffd3df", "#f29bb4");
+  grad("gRose", "#f7a1b8", "#e2577f");
+  grad("gCoral", "#ffd2bd", "#f4906f");
+  grad("gWhite", "#ffffff", "#f2e7f3");
+  grad("gLilac", "#e8dcff", "#b7a2ea");
+  const wrapG = el("linearGradient", { id: "gWrap", x1: "0", y1: "0", x2: "1", y2: "1" }, defs);
+  el("stop", { offset: "0%", "stop-color": "#d3defa" }, wrapG);
+  el("stop", { offset: "100%", "stop-color": "#9fb3e6" }, wrapG);
+
+  const sway = el("g", { class: "sway" }, svg);
+  const stems = el("g", {}, sway);
+  const leaves = el("g", {}, sway);
+  const blooms = el("g", {}, sway);
+
+  const tie = { x: 210, y: 400 };
+  const flowers = [
+    { x: 210, y: 110, r: 46, kind: "peony", fill: "gRose" },
+    { x: 130, y: 160, r: 40, kind: "daisy", fill: "gWhite" },
+    { x: 292, y: 155, r: 40, kind: "peony", fill: "gPink" },
+    { x: 85,  y: 245, r: 34, kind: "tulip", fill: "gCoral" },
+    { x: 335, y: 240, r: 34, kind: "tulip", fill: "gRose" },
+    { x: 170, y: 225, r: 38, kind: "daisy", fill: "gLilac" },
+    { x: 255, y: 230, r: 40, kind: "peony", fill: "gCoral" },
+    { x: 145, y: 75,  r: 28, kind: "daisy", fill: "gPink" },
+    { x: 280, y: 70,  r: 28, kind: "tulip", fill: "gLilac" }
+  ];
+
+  // stems
+  flowers.forEach(f => {
+    const cx = (f.x + tie.x) / 2 + (f.x - tie.x) * 0.15;
+    el("path", { d: `M${f.x},${f.y + f.r * .5} Q${cx},${(f.y + tie.y) / 2} ${tie.x + (f.x - tie.x) * .08},${tie.y}`,
+      stroke: "#5e9b78", "stroke-width": 4, fill: "none", "stroke-linecap": "round" }, stems);
+  });
+  // leaves
+  const leaf = (x, y, rot, s = 1) => el("path", {
+    d: "M0,0 C12,-14 34,-14 46,0 C34,14 12,14 0,0 Z",
+    fill: "#6fae88", stroke: "#4f8a68", "stroke-width": 1.2,
+    transform: `translate(${x},${y}) rotate(${rot}) scale(${s})`
+  }, leaves);
+  leaf(110, 300, -150, 1.1); leaf(300, 300, -30, 1.1); leaf(60, 200, -120, .9);
+  leaf(355, 195, -60, .9); leaf(200, 300, -95, .8); leaf(230, 160, -70, .7); leaf(175, 150, -110, .7);
+  // baby's breath dots
+  for (let i = 0; i < 46; i++) {
+    const a = Math.random() * Math.PI, d = 140 + Math.random() * 60;
+    const x = 210 + Math.cos(a + Math.PI) * d * 1.15, y = 260 + Math.sin(a + Math.PI) * d * .95;
+    el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: (1.8 + Math.random() * 2.2).toFixed(1), fill: "#ffffff", opacity: .9 }, leaves);
+  }
+
+  // flower drawing
+  const drawFlower = (f, i) => {
+    const g = el("g", { class: "flower", tabindex: 0, role: "button", "aria-label": `Flower ${i + 1}` }, blooms);
+    const inner = el("g", { class: "bloom", style: `animation-delay:${0.1 + i * 0.12}s` }, g);
+    const t = `translate(${f.x},${f.y})`;
+    if (f.kind === "daisy") {
+      const n = 12;
+      for (let k = 0; k < n; k++) el("ellipse", { cx: 0, cy: -f.r * .55, rx: f.r * .2, ry: f.r * .5, fill: `url(#${f.fill})`, stroke: "rgba(58,47,85,.12)", transform: `${t} rotate(${k * 360 / n})` }, inner);
+      el("circle", { class: "core", cx: f.x, cy: f.y, r: f.r * .28, fill: "#f7c75b" }, inner);
+    } else if (f.kind === "peony") {
+      [1, .78, .55].forEach((s, layer) => {
+        const n = 8 - layer;
+        for (let k = 0; k < n; k++) el("ellipse", { cx: 0, cy: -f.r * .45 * s, rx: f.r * .42 * s, ry: f.r * .52 * s, fill: `url(#${f.fill})`, stroke: "rgba(255,255,255,.55)", "stroke-width": 1.2, transform: `${t} rotate(${k * 360 / n + layer * 20})` }, inner);
+      });
+      el("circle", { class: "core", cx: f.x, cy: f.y, r: f.r * .16, fill: "#fff2c2" }, inner);
+    } else {
+      // tulip
+      el("path", { d: `M${f.x - f.r * .7},${f.y - f.r * .3} Q${f.x - f.r * .75},${f.y + f.r * .75} ${f.x},${f.y + f.r * .7} Q${f.x + f.r * .75},${f.y + f.r * .75} ${f.x + f.r * .7},${f.y - f.r * .3} L${f.x + f.r * .35},${f.y} L${f.x},${f.y - f.r * .55} L${f.x - f.r * .35},${f.y} Z`, fill: `url(#${f.fill})`, stroke: "rgba(58,47,85,.15)" }, inner);
+      el("path", { d: `M${f.x - f.r * .3},${f.y - f.r * .1} Q${f.x},${f.y + f.r * .9} ${f.x + f.r * .3},${f.y - f.r * .1} L${f.x},${f.y - f.r * .5} Z`, fill: "rgba(255,255,255,.28)" }, inner);
+      el("circle", { class: "core", cx: f.x, cy: f.y + f.r * .1, r: 0.01, fill: "none" }, inner);
+    }
+    const say = () => {
+      whisper.style.opacity = 0;
+      setTimeout(() => { whisper.textContent = messages[i % messages.length]; whisper.style.opacity = 1; }, 150);
+      burst(f);
+    };
+    g.addEventListener("click", say);
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); say(); } });
+  };
+  const whisper = document.getElementById("whisper");
+  flowers.forEach(drawFlower);
+
+  // wrapping paper (drawn over the stems)
+  const wrap = el("g", {}, sway);
+  el("path", { d: "M40,250 L210,510 L380,250 L330,270 L210,470 L90,270 Z", fill: "url(#gWrap)", stroke: "#8aa0d8", "stroke-width": 1.5, "stroke-linejoin": "round" }, wrap);
+  el("path", { d: "M90,270 L210,470 L330,270 L280,300 L210,430 L140,300 Z", fill: "#c6d4f6", opacity: .8 }, wrap);
+  el("path", { d: "M150,330 L210,470 L270,330", fill: "none", stroke: "rgba(255,255,255,.5)", "stroke-width": 1.5 }, wrap);
+  // ribbon
+  el("path", { d: "M168,400 C150,370 120,380 132,404 C142,424 170,410 200,402 Z", fill: "#e2577f" }, wrap);
+  el("path", { d: "M252,400 C270,370 300,380 288,404 C278,424 250,410 220,402 Z", fill: "#e2577f" }, wrap);
+  el("path", { d: "M200,405 L185,470 L198,462 L206,476 Z M220,405 L235,470 L222,462 L214,476 Z", fill: "#c94169" }, wrap);
+  el("rect", { x: 196, y: 392, width: 28, height: 22, rx: 8, fill: "#f07096" }, wrap);
+  // little tag
+  const tag = el("g", { transform: "rotate(-8 300 455)" }, wrap);
+  el("rect", { x: 262, y: 430, width: 84, height: 38, rx: 4, fill: "#fffaf6", stroke: "#d9cde8" }, tag);
+  el("line", { x1: 262, y1: 449, x2: 228, y2: 412, stroke: "#c94169", "stroke-width": 1.2 }, tag);
+  const tx = el("text", { x: 304, y: 455, "text-anchor": "middle", "font-family": "Caveat, cursive", "font-size": 20, fill: "#3a2f55" }, tag);
+  tx.textContent = "To, Fatema ♡";
+
+  // ---- petal canvas ----
+  const cv = document.getElementById("petals");
+  const ctx = cv.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, dpr, parts = [], running = false;
+  const resize = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize(); addEventListener("resize", resize);
+  const colors = ["#f29bb4", "#e2577f", "#ffd3df", "#f4906f", "#b7a2ea", "#ffffff"];
+  const spawn = (x, y, n, spread, fall) => {
+    if (reduce) return;
+    for (let i = 0; i < n; i++) parts.push({
+      x: x + (Math.random() - .5) * spread, y: y + (Math.random() - .5) * (fall ? 40 : spread),
+      vx: (Math.random() - .5) * (fall ? 1 : 5), vy: fall ? 1 + Math.random() * 1.6 : -2 - Math.random() * 3,
+      r: 4 + Math.random() * 6, a: Math.random() * 6.28, va: (Math.random() - .5) * .15,
+      c: colors[(Math.random() * colors.length) | 0], life: fall ? 600 : 90, t: 0, heart: Math.random() < .25
+    });
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  };
+  const drawHeart = (r) => {
+    ctx.beginPath();
+    ctx.moveTo(0, r * .3);
+    ctx.bezierCurveTo(-r, -r * .4, -r * .5, -r * 1.1, 0, -r * .45);
+    ctx.bezierCurveTo(r * .5, -r * 1.1, r, -r * .4, 0, r * .3);
+    ctx.fill();
+  };
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    parts = parts.filter(p => p.t < p.life && p.y < H + 30);
+    for (const p of parts) {
+      p.t++; p.vy += .06; p.vy = Math.min(p.vy, 2.4); p.vx *= .99; p.vx += Math.sin(p.t / 20 + p.r) * .03;
+      p.x += p.vx; p.y += p.vy; p.a += p.va;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, (p.life - p.t) / 30);
+      ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c;
+      if (p.heart) drawHeart(p.r * 1.1);
+      else { ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * .55, 0, 0, Math.PI * 2); ctx.fill(); }
+      ctx.restore();
+    }
+    if (parts.length) requestAnimationFrame(tick); else { running = false; ctx.clearRect(0, 0, W, H); }
+  }
+  const burst = (f) => {
+    const box = svg.getBoundingClientRect();
+    const s = box.width / 420;
+    spawn(box.left + f.x * s, box.top + f.y * s, 14, 20, false);
+  };
+
+  // ---- the question ----
+  const yes = document.getElementById("yes");
+  const notyet = document.getElementById("notyet");
+  const msg = document.getElementById("notyet-msg");
+  const pleas = [
+    "Pleaseeee...........?",
+    "Pleaseee...... Pleaseee?",
+    "Sorry bolte thakii until 😔😔 .....",
+    "Soryyyyyyyyyyyy Bbyyyyyyyyyyyyyy 😭😭😭",
+    "Soryyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy 😭😭😭😭😭😭😭"
+  ];
+  let n = 0;
+  notyet.addEventListener("click", () => {
+    msg.textContent = pleas[Math.min(n, pleas.length - 1)];
+    n++;
+    const grow = 1 + Math.min(n, 5) * 0.12;
+    yes.style.fontSize = grow + "rem";
+    yes.style.padding = `${12 * grow}px ${24 * grow}px`;
+    if (n >= 5) notyet.hidden = true;
+  });
+  yes.addEventListener("click", () => {
+    document.getElementById("ask").hidden = true;
+    document.getElementById("forgiven").hidden = false;
+    whisper.textContent = "Thank you for giving me another chance.";
+    for (let k = 0; k < 6; k++) setTimeout(() => spawn(W / 2, -20, 25, W, true), k * 350);
+  });
+})();
+</script>
+
+</body></html>
